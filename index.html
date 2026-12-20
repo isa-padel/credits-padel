@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crédits padel</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Padel">
+<meta name="theme-color" content="#1f5fae">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6fa,#0b1524);--card:light-dark(#fff,#13223a);--ink:light-dark(#0d1b2e,#e9eef6);--mute:light-dark(#5a6b82,#9db0c9);
+--line:light-dark(#d9e1ec,#22344f);--court:#1f5fae;--court2:#174b8c;--ball:#d6f03a;--red:light-dark(#c62d2d,#ff7a6b);--ok:light-dark(#1d7a46,#6fdc9c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h2{font-size:28px;margin-bottom:12px}
+h3{font-size:20px}
+main{padding:0 max(16px,env(safe-area-inset-left)) calc(96px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right));max-width:720px;margin:0 auto}
+section{display:none}section.on{display:block}
+.hero{background:var(--court);color:#fff;margin:0 calc(-1 * max(16px,env(safe-area-inset-left)));padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 20px max(16px,env(safe-area-inset-left))}
+.hero h1{font-size:22px;opacity:.85;font-weight:600}
+.court{position:relative;margin-top:10px;border-radius:14px;overflow:hidden;background:var(--court2)}
+.court svg{display:block;width:100%;height:auto}
+.read{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:10px}
+.big{font:700 clamp(64px,20vw,112px)/.9 "Barlow Condensed",sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.big small{font-size:.32em;margin-left:4px}
+.sub{font-size:17px;opacity:.92}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.stat{background:rgba(255,255,255,.1);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font:700 24px/1.1 "Barlow Condensed",sans-serif}
+.stat span{font-size:13px;opacity:.85}
+.stat.warn b{color:var(--ball)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.row+.row,.row+div,div+.row{margin-top:12px}
+button{font:600 16px Barlow,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.go{background:var(--court);border-color:var(--court);color:#fff}
+button.ballb{background:var(--ball);border-color:var(--ball);color:#13240a}
+button.ghost{background:none;border:none;color:var(--mute);padding:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;font-weight:500}
+.chip.sel{background:var(--court);border-color:var(--court);color:#fff}
+.chip.paid{background:light-dark(#e3f4ea,#173726);border-color:transparent;color:var(--ok)}
+.chip.due{background:light-dark(#fde8e6,#3a1d1d);border-color:transparent;color:var(--red)}
+.calc{margin-top:14px;padding:12px;border-radius:10px;background:light-dark(#eef3fa,#0f1c30);font-size:15px}
+.calc b{font-size:18px}
+.slots{display:flex;gap:3px;margin:8px 0}
+.slots i{flex:1;height:10px;border-radius:3px;background:var(--court)}
+.slots i.pk{background:#e8962a}
+.legend{font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.game{padding:14px 0;border-top:1px solid var(--line)}
+.game:first-child{border-top:0;padding-top:0}
+.gh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.gh b{font-size:17px}
+.gh .u{font:700 22px "Barlow Condensed",sans-serif;white-space:nowrap}
+.meta{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.gact{display:flex;gap:4px;margin-top:6px}
+.pl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.pl:first-child{border-top:0}
+.pl .owe{font:700 22px "Barlow Condensed",sans-serif;color:var(--red)}
+.pl .zero{color:var(--ok)}
+.empty{color:var(--mute);text-align:center;padding:16px 4px}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.diff{font:700 22px "Barlow Condensed",sans-serif}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{border:0;border-radius:0;background:none;color:var(--mute);font-size:14px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button svg{width:22px;height:22px}
+nav button.on{color:var(--court)}
+:root[data-theme=dark] nav button.on{color:var(--ball)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) nav button.on{color:var(--ball)}}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));background:#0d1b2e;color:#fff;border-radius:12px;padding:6px 6px 6px 16px;display:none;align-items:center;gap:8px;z-index:9;max-width:calc(100% - 32px);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#toast.on{display:flex}
+#toast button{background:none;border:0;color:var(--ball)}
+body.guest [data-owner]{display:none!important}
+nav.g3{grid-template-columns:repeat(3,1fr)}
+.badge{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;background:light-dark(#fff1d6,#3a2c10);color:light-dark(#8a5a00,#ffcf70);margin-left:6px;vertical-align:1px}
+#status{font-size:13px;color:var(--mute);text-align:center;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+  <section id="v-home" class="on">
+    <div class="hero">
+      <h1 id="htitle">Ma carte padel</h1>
+      <div class="court">
+        <svg viewBox="0 0 400 200" aria-hidden="true">
+          <rect x="0" y="0" width="400" height="200" fill="#174b8c"/>
+          <rect x="16" y="16" width="368" height="168" rx="4" fill="#2a6fc2"/>
+          <g fill="none" stroke="#fff" stroke-width="2.5" opacity=".9">
+            <rect x="16" y="16" width="368" height="168" rx="4"/>
+            <line x1="76" y1="16" x2="76" y2="184"/><line x1="324" y1="16" x2="324" y2="184"/>
+            <line x1="76" y1="100" x2="324" y2="100"/>
+          </g>
+          <line x1="200" y1="10" x2="200" y2="190" stroke="#0d1b2e" stroke-width="5"/>
+          <line x1="200" y1="10" x2="200" y2="190" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <g fill="#9fd3ff" opacity=".35"><rect x="0" y="0" width="12" height="200"/><rect x="388" y="0" width="12" height="200"/></g>
+          <circle cx="352" cy="44" r="9" fill="#d6f03a"/><path d="M345 40q7 4 14 0M345 48q7-4 14 0" stroke="#9db51c" stroke-width="1.5" fill="none"/>
+        </svg>
+        <div class="read">
+          <div class="big" id="bal">–<small>CP</small></div>
+          <div class="sub" id="balsub">Chargement…</div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat warn"><b id="s-due">–</b><span>à encaisser</span></div>
+        <div class="stat"><b id="s-games">–</b><span>parties</span></div>
+        <div class="stat"><b id="s-gap">–</b><span>écart site</span></div>
+      </div>
+    </div>
+
+    <div class="card" data-owner>
+      <h2>Message de Liyam</h2>
+      <label for="m-text">Colle ici son message WhatsApp</label>
+      <textarea id="m-text" rows="3" placeholder="padel 22/12 19h 2v2 Liyam Karim Tom"></textarea>
+      <div class="actions"><button class="go" id="m-read">Lire le message</button><button id="m-help">Copier la consigne pour Liyam</button></div>
+      <p class="note" id="m-out"></p>
+    </div>
+
+    <div class="card" id="form">
+      <h2 id="f-title">Nouvelle partie</h2>
+      <div class="row">
+        <div><label for="f-date">Date</label><input type="date" id="f-date"></div>
+        <div><label for="f-start">Début</label><input type="time" id="f-start" step="1800" value="18:00"></div>
+        <div><label for="f-dur">Format</label>
+          <select id="f-dur"><option value="90" selected>2 contre 2 · 1h30</option><option value="60">1 contre 1 · 1 h</option></select></div>
+        <div><label for="f-org">Organisée par</label><select id="f-org"></select></div>
+      </div>
+      <div style="margin-top:14px"><label>Joueurs (touche pour ajouter ou retirer)</label><div class="chips" id="f-chips"></div></div>
+      <div class="row">
+        <div style="grid-column:1/-1;display:flex;gap:8px"><input id="f-new" placeholder="Autre joueur" autocomplete="off" aria-label="Nom d'un autre joueur" style="flex:1;width:auto"><button id="f-add" style="flex:none">Ajouter</button></div>
+      </div>
+      <div class="calc" id="f-calc"></div>
+      <div class="actions"><button class="go" id="f-save">Enregistrer la partie</button><button class="ghost" id="f-cancel" hidden>Annuler la modification</button></div>
+    </div>
+    <p id="status"></p>
+  </section>
+
+  <section id="v-games">
+    <div class="card"><h2>Journal des parties</h2><div id="games"></div></div>
+  </section>
+
+  <section id="v-players">
+    <div class="card"><h2>Qui me doit quoi</h2><div id="players"></div>
+      <div class="actions"><button class="go" id="p-copy">Partager le récap</button></div>
+      <p class="note">Le récap reprend le solde, ce que chacun doit et les dernières parties, prêt à coller dans WhatsApp.</p>
+      <p class="note">Le montant est calculé avec le prix du CP au moment de chaque partie. Pour les parties organisées par Liyam, toute la partie est à sa charge. « Réglé » coche tout ce qu'il reste à payer.</p></div>
+    <div class="card"><h2>Historique des règlements</h2><div id="pays"></div>
+      <p class="note">Chaque « Réglé » ou « payé » ajoute une ligne. Supprimer une ligne remet les parties concernées « à payer ».</p></div>
+  </section>
+
+  <section id="v-set">
+    <div class="card">
+      <h2>Pointage avec le site</h2>
+      <p class="note" style="margin-top:0">Recopie le solde affiché sur le site du club pour vérifier que l'app et le club disent la même chose.</p>
+      <div class="row"><div><label for="c-site">Solde sur le site (CP)</label><input id="c-site" type="number" inputmode="decimal" step="0.5"></div></div>
+      <div class="actions"><button class="go" id="c-save">Comparer</button></div>
+      <div id="checks"></div>
+    </div>
+    <div class="card">
+      <h2>Mes cartes achetées</h2>
+      <div class="row">
+        <div><label for="k-date">Date</label><input type="date" id="k-date"></div>
+        <div><label for="k-units">CP</label><input id="k-units" type="number" inputmode="decimal"></div>
+        <div><label for="k-price">Prix payé (€)</label><input id="k-price" type="number" inputmode="decimal" step="0.01"></div>
+      </div>
+      <p class="note">Pour reporter un reste d'ancienne carte, mets 0 € : il compte dans le solde mais pas dans le prix du CP. Le prix du CP est celui de la dernière carte payée.</p>
+      <div class="actions"><button class="go" id="k-save">Ajouter la carte</button></div>
+      <div id="cards" style="margin-top:12px"></div>
+    </div>
+    <div class="card" data-owner>
+      <h2>Sauvegarde</h2>
+      <p class="note" style="margin-top:0" id="b-info">Garde une copie de toutes tes données (parties, cartes, règlements, réglages).</p>
+      <div class="actions"><button class="go" id="b-copy">Copier la sauvegarde</button><button id="b-file">Télécharger un fichier</button></div>
+      <div id="b-restore" style="margin-top:14px">
+        <label for="b-text">Restaurer : colle une sauvegarde ici</label>
+        <textarea id="b-text" rows="3" placeholder='{"app":"credits-padel", ...}'></textarea>
+        <div class="row"><div><label for="b-pick">ou choisis un fichier de sauvegarde</label><input type="file" id="b-pick" accept=".json,application/json"></div></div>
+        <div class="actions"><button id="b-load">Restaurer</button></div>
+        <p class="note" id="b-msg"></p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Règles de décompte</h2>
+      <div class="row">
+        <div><label for="r-off">CP par ½ h et par personne, heures creuses</label><input id="r-off" type="number" inputmode="decimal" step="0.25"></div>
+        <div><label for="r-peak">CP par ½ h et par personne, heures pleines</label><input id="r-peak" type="number" inputmode="decimal" step="0.25"></div>
+      </div>
+      <div class="row">
+        <div><label for="r-wd">Heures pleines en semaine</label><input id="r-wd" placeholder="12:00-14:00, 18:00-22:00"></div>
+        <div><label for="r-we">Heures pleines le week-end</label><input id="r-we" placeholder="09:00-20:00"></div>
+      </div>
+      <div class="row"><div><label for="r-users">Autres utilisateurs de la carte</label><input id="r-users" placeholder="Liyam"></div></div>
+      <p class="note">Quand une partie est organisée par l'un d'eux, c'est lui qui te rembourse toute la partie, invités compris. Plages séparées par des virgules. Tout ce qui est en dehors compte en heures creuses. Chaque demi-heure est comptée au tarif de l'heure où elle commence.</p>
+      <div class="actions"><button class="go" id="r-save">Enregistrer les règles</button></div>
+      <p class="note" id="r-msg"></p>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M4 9q8 4 16 0M4 15q8-4 16 0"/></svg>Solde</button>
+  <button data-v="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Journal</button>
+  <button data-v="players"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/></svg>Joueurs</button>
+  <button data-v="set" data-owner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Réglages</button>
+</nav>
+<div id="toast" role="status"><span id="t-msg"></span><button id="t-undo">Annuler</button></div>
+
+<script>
+{
+const ME = 'Moi';
+const DEF = {uOff:1, uPeak:1.5, wd:'12:00-14:00, 18:00-22:00', we:'09:00-20:00', users:''};
+const S = {cfg:{...DEF}, games:[], players:[], cards:[], checks:[], pays:[]};
+let db = null, ready = false, editing = null, guest = false, myId = null;
+const gOrg = () => users()[0] || 'Invité';
+const mine = g => !guest || (myId && g.by === myId);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const eur = n => (n||0).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const num = n => (Math.round(n*100)/100).toLocaleString('fr-FR');
+const toMin = t => { const [h,m] = String(t||'0:0').split(':').map(Number); return (h||0)*60 + (m||0); };
+const hm = m => String(Math.floor(m/60)%24).padStart(2,'0') + 'h' + String(m%60).padStart(2,'0');
+const fdate = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}); };
+
+/* ---------- calcul ---------- */
+const ranges = s => String(s||'').split(',').map(r => r.trim().split('-')).filter(p => p.length === 2).map(([a,b]) => [toMin(a), toMin(b)]);
+function isPeak(date, min, cfg){
+  const [y,m,d] = date.split('-').map(Number);
+  const day = new Date(y, m-1, d + Math.floor(min/1440)).getDay();
+  const t = min % 1440;
+  return ranges(day === 0 || day === 6 ? cfg.we : cfg.wd).some(([a,b]) => t >= a && t < b);
+}
+function cost(date, start, dur, cfg){
+  const n = Math.ceil(dur/30), s0 = toMin(start), slots = [];
+  for (let i = 0; i < n; i++) slots.push(isPeak(date, s0 + i*30, cfg));
+  const pk = slots.filter(Boolean).length, off = n - pk;
+  return {slots, pk, off, per: off*(+cfg.uOff||0) + pk*(+cfg.uPeak||0)};
+}
+function unitPrice(){
+  const c = S.cards.filter(c => +c.price > 0 && +c.units > 0).sort((a,b) => (a.date+(a.ts||0)).localeCompare(b.date+(b.ts||0))).pop();
+  return c ? c.price / c.units : 0;
+}
+const users = () => String(S.cfg.users||'').split(',').map(s => s.trim()).filter(Boolean);
+const debtor = (g, p) => p.n === ME ? null : (g.org && g.org !== ME ? g.org : p.n);
+const total = g => g.per * g.players.length;
+const balance = () => S.cards.reduce((a,c) => a + (+c.units||0), 0) - S.games.reduce((a,g) => a + total(g), 0);
+function debts(){
+  const m = {};
+  for (const p of S.players) if (p.n !== ME) m[p.n] = 0;
+  for (const u of users()) m[u] = m[u] || 0;
+  for (const g of S.games) for (const p of g.players) { const d = debtor(g, p); if (d) m[d] = (m[d]||0) + (p.paid ? 0 : g.per * (g.eur||0)); }
+  return m;
+}
+
+/* ---------- lecture d'un message WhatsApp ---------- */
+function parseMsg(txt, names, users, base){
+  let t = String(txt||'').trim(); if (!t) return null;
+  const notes = [], ymd = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const plain = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  let sender = '';
+  const pre = t.match(/^\s*\[[^\]]*\]\s*([^:\n]{1,40}):\s*/) || t.match(/^\s*\d{1,2}\/\d{1,2}\/\d{2,4}[ ,]+\d{1,2}:\d{2}\s*-\s*([^:\n]{1,40}):\s*/);
+  if (pre) { sender = pre[1].trim(); t = t.slice(pre[0].length); }
+  let rest = ' ' + t + ' ';
+  const take = m => { if (m) rest = rest.replace(m[0], ' '); return m; };
+  // date
+  let date = null, m = take(rest.match(/(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?/));
+  if (m) {
+    let y = m[3] ? +m[3] : base.getFullYear(); if (y < 100) y += 2000;
+    let d = new Date(y, +m[2]-1, +m[1]);
+    if (!m[3] && d < new Date(base.getFullYear(), base.getMonth(), base.getDate() - 60)) d = new Date(y+1, +m[2]-1, +m[1]);
+    date = d;
+  } else {
+    const p = plain(rest), days = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+    if (/apres[- ]?demain/.test(p)) date = new Date(base.getFullYear(), base.getMonth(), base.getDate()+2);
+    else if (/\bdemain\b/.test(p)) date = new Date(base.getFullYear(), base.getMonth(), base.getDate()+1);
+    else if (/aujourd|ce soir|ce midi|ce matin/.test(p)) date = new Date(base);
+    else { const i = days.findIndex(d => new RegExp('\\b'+d+'\\b').test(p)); if (i >= 0) date = new Date(base.getFullYear(), base.getMonth(), base.getDate() + ((i - base.getDay() + 7) % 7)); }
+  }
+  if (!date) { date = new Date(base); notes.push('date non trouvée, mise à aujourd\'hui'); }
+  // format
+  let dur = 90;
+  if (take(rest.match(/\b1\s*(?:v|c|x|vs|contre)\s*1\b/i))) dur = 60;
+  else if (take(rest.match(/\b2\s*(?:v|c|x|vs|contre)\s*2\b/i))) dur = 90;
+  else notes.push('format non précisé, 2 contre 2 par défaut');
+  // heure
+  let start = '18:00';
+  m = take(rest.match(/\b(\d{1,2})\s*(?:h|:)\s*(\d{2})?/i));
+  if (m && +m[1] < 24) start = String(+m[1]).padStart(2,'0') + ':' + (m[2] || '00');
+  else notes.push('heure non trouvée, 18h par défaut');
+  // nombre de joueurs
+  const cm = take(rest.match(/\b(\d)\s*(?:joueurs?|pers(?:onnes?)?|places?)\b/i)), count = cm ? +cm[1] : 0;
+  // prénoms
+  const stop = new Set(['padel','partie','match','avec','et','pour','le','la','les','de','du','a','au','on','je','tu','il','salut','hello','coucou','dispo','ok','svp','merci','carte','demain','aujourd','hui','soir','midi','matin','apres','lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche','janvier','fevrier','mars','avril','mai','juin','juillet','aout','septembre','octobre','novembre','decembre','indoor','outdoor','piste','terrain','heure','heures','creuse','pleine','qui','veut','jouer','joue','moi','nous','vous']);
+  const known = new Map(names.map(n => [plain(n), n]));
+  const found = [];
+  for (const w of rest.split(/[\s,;+&\/()!?.:]+/)) {
+    const k = plain(w); if (!k || stop.has(k) || /\d/.test(k)) continue;
+    const n = known.get(k) || (/^\p{Lu}[\p{L}'-]+$/u.test(w) ? w : null);
+    if (n && !found.includes(n)) found.push(n);
+  }
+  const su = users.find(u => plain(u) === plain(sender.split(' ')[0] || ''));
+  const sn = (sender.split(' ')[0] || '').replace(/[^\p{L}'-]/gu, '');
+  const org = su || users.find(u => found.includes(u)) || (sn && known.get(plain(sn))) || sn || users[0] || ME;
+  let players = found.filter(n => n !== ME);
+  if (org !== ME && !players.includes(org)) players.unshift(org);
+  for (let k = 1; players.length < count; k++) players.push('Invité ' + k);
+  const max = dur === 60 ? 2 : 4;
+  if (players.length > max) notes.push(`${players.length} joueurs pour un ${dur === 60 ? '1 contre 1' : '2 contre 2'}`);
+  return {date: ymd(date), start, dur, org, players, notes};
+}
+
+/* ---------- stockage ---------- */
+const COLS = ['games','players','cards','checks','pays'];
+const local = {
+  load(){ try { const d = JSON.parse(localStorage.getItem('padel-v1')||'null'); if (d) Object.assign(S, d); } catch(e){} },
+  save(){ try { localStorage.setItem('padel-v1', JSON.stringify(S)); } catch(e){} }
+};
+async function put(col, id, obj){
+  if (db) { try { await db.collection(col).doc(id).set(obj); } catch(e){ fail(e); } return; }
+  const i = S[col].findIndex(x => x.id === id); const o = {...obj, id};
+  i < 0 ? S[col].push(o) : (S[col][i] = o); local.save(); render();
+}
+async function del(col, id){
+  if (db) { try { await db.collection(col).doc(id).delete(); } catch(e){ fail(e); } return; }
+  S[col] = S[col].filter(x => x.id !== id); local.save(); render();
+}
+async function saveCfg(c){
+  if (db) { try { await db.doc('config/main').set(c); } catch(e){ fail(e); } return; }
+  S.cfg = c; local.save(); render();
+}
+const strip = o => { const {id, ...r} = o; return r; };
+function fail(e){
+  $('status').textContent = e && e.code === 'quota_exceeded' ? 'Base pleine : supprime d\'anciennes parties.' : 'Enregistrement impossible pour le moment, réessaie.';
+}
+
+/* ---------- formulaire ---------- */
+let sel = [ME];
+function knownNames(){
+  const set = new Set([ME, ...users(), ...S.players.map(p => p.n)]);
+  for (const g of S.games) for (const p of g.players) set.add(p.n);
+  sel.forEach(n => set.add(n));
+  if (guest) set.delete(ME);
+  return [...set];
+}
+function drawOrg(){
+  const v = guest ? gOrg() : ($('f-org').value || ME), opts = guest ? [gOrg()] : [ME, ...users()];
+  if (!opts.includes(v)) opts.push(v);
+  $('f-org').innerHTML = opts.map(o => `<option value="${esc(o)}">${o === ME ? 'Moi' : esc(o)}</option>`).join('');
+  $('f-org').value = v;
+}
+function drawChips(){
+  drawOrg();
+  $('f-chips').innerHTML = knownNames().map(n => `<button class="chip${sel.includes(n)?' sel':''}" data-n="${esc(n)}" aria-pressed="${sel.includes(n)}">${esc(n)}</button>`).join('');
+  drawCalc();
+}
+function drawCalc(){
+  const date = $('f-date').value || today(), c = cost(date, $('f-start').value, +$('f-dur').value, S.cfg), n = sel.length, up = unitPrice();
+  $('f-calc').innerHTML =
+    `<div class="slots">${c.slots.map(p => `<i class="${p?'pk':''}"></i>`).join('')}</div>
+     <div class="legend"><i style="background:var(--court);margin-left:0"></i>creuse<i style="background:#e8962a"></i>pleine · ${c.off} ½ h creuse${c.off>1?'s':''}, ${c.pk} ½ h pleine${c.pk>1?'s':''}</div>
+     <div style="margin-top:6px"><b>${num(c.per)}&nbsp;CP</b> par personne × ${n} = <b>${num(c.per*n)}&nbsp;CP</b> sur la carte</div>
+     <div>${up ? `soit <b>${eur(c.per*up)}</b> par joueur` : 'Ajoute une carte dans Réglages pour voir les euros.'}</div>
+     ${n > (+$('f-dur').value === 60 ? 2 : 4) ? `<div style="color:var(--red);margin-top:4px">Attention : ${n} joueurs, un ${+$('f-dur').value === 60 ? '1 contre 1 en compte 2' : '2 contre 2 en compte 4'} au maximum.</div>`
+       : n < (+$('f-dur').value === 60 ? 2 : 4) ? `<div class="legend" style="margin-top:4px">Les autres places sont réservées hors de la carte.</div>` : ''}
+     ${$('f-org').value && $('f-org').value !== ME && up ? `<div>${esc($('f-org').value)} te devra <b>${eur(c.per*n*up)}</b> pour toute la partie</div>` : ''}`;
+  hot();
+}
+function resetForm(){
+  editing = null; sel = guest ? [gOrg()] : [ME]; $('f-org').value = guest ? gOrg() : ME;
+  $('f-date').value = today(); $('f-title').textContent = 'Nouvelle partie';
+  $('f-save').textContent = 'Enregistrer la partie'; $('f-cancel').hidden = true;
+  drawChips();
+}
+function addName(){
+  const n = $('f-new').value.trim().slice(0,40); if (!n) return;
+  if (!knownNames().includes(n)) put('players', uid(), {n});
+  if (!sel.includes(n)) sel.push(n);
+  $('f-new').value = ''; drawChips();
+}
+async function saveGame(){
+  if (!sel.length) { $('status').textContent = 'Choisis au moins un joueur.'; return; }
+  const date = $('f-date').value || today(), start = $('f-start').value || '18:00', dur = +$('f-dur').value;
+  const c = cost(date, start, dur, S.cfg);
+  const old = editing && S.games.find(g => g.id === editing);
+  const players = sel.map(n => ({n, paid: n === ME ? true : !!(old && old.players.find(p => p.n === n && p.paid))}));
+  const org = guest ? gOrg() : ($('f-org').value || ME);
+  if (old && !mine(old)) return;
+  const g = {date, start, dur, org, players, per: c.per, pk: c.pk, off: c.off, eur: old ? old.eur : unitPrice(), ts: old ? old.ts : Date.now()};
+  if (old && old.by) { g.by = old.by; g.decl = !!old.decl; } else if (guest) { g.by = myId; g.decl = true; }
+  const id = editing || uid();
+  await put('games', id, g);
+  toast(old ? 'Partie modifiée' : `Partie enregistrée · ${num(total(g))} CP`);
+  resetForm();
+}
+function editGame(id){
+  const g = S.games.find(x => x.id === id); if (!g || !mine(g)) return;
+  editing = id; sel = g.players.map(p => p.n);
+  $('f-date').value = g.date; $('f-start').value = g.start;
+  if (![...$('f-dur').options].some(o => o.value === String(g.dur))) $('f-dur').add(new Option(g.dur + ' min', g.dur)); $('f-dur').value = String(g.dur);
+  drawOrg(); if (![...$('f-org').options].some(o => o.value === (g.org||ME))) $('f-org').add(new Option(g.org, g.org)); $('f-org').value = g.org || ME;
+  $('f-title').textContent = 'Modifier la partie'; $('f-save').textContent = 'Enregistrer les modifications'; $('f-cancel').hidden = false;
+  show('home'); drawChips(); $('form').scrollIntoView({behavior:'smooth'});
+}
+
+/* ---------- rendu ---------- */
+function render(){
+  const b = balance(), up = unitPrice(), d = debts(), due = Object.values(d).reduce((a,x) => a + x, 0);
+  const gs = [...S.games].sort((a,b) => (b.date+b.start).localeCompare(a.date+a.start));
+  $('bal').innerHTML = (ready ? num(b) : '–') + '<small>CP</small>';
+  $('balsub').textContent = !ready ? 'Chargement…' : !S.cards.length ? 'Ajoute ta carte dans Réglages' : `restantes · valeur ${eur(b*up)}`;
+  $('s-due').textContent = eur(due);
+  $('s-games').textContent = S.games.length;
+  const lc = [...S.checks].sort((a,b) => b.ts - a.ts)[0];
+  $('s-gap').textContent = lc ? (lc.site - lc.app > 0 ? '+' : '') + num(lc.site - lc.app) + ' CP' : '–';
+
+  $('games').innerHTML = gs.length ? gs.map(g => `
+    <div class="game">
+      <div class="gh"><b>${esc(fdate(g.date))} · ${esc(hm(toMin(g.start)))}${g.decl ? `<span class="badge">déclarée par ${esc(g.org)}</span>` : ''}</b><span class="u">−${num(total(g))} CP</span></div>
+      <div class="meta">${g.org && g.org !== ME ? 'Organisée par ' + esc(g.org) + ' · ' : ''}${g.dur === 60 ? '1 contre 1 · 1 h' : g.dur === 90 ? '2 contre 2 · 1h30' : g.dur + ' min'} · ${g.off} ½ h creuse${g.off>1?'s':''}, ${g.pk} pleine${g.pk>1?'s':''} · ${num(g.per)} CP/pers${g.eur ? ' · ' + eur(g.per*g.eur) + '/pers' : ''}</div>
+      <div class="chips">${g.players.map((p,i) => p.n === ME ? `<span class="chip chip-me" style="display:inline-flex;align-items:center;border:1px solid var(--line)">${ME}</span>`
+        : guest ? `<span class="chip ${p.paid?'paid':'due'}" style="display:inline-flex;align-items:center">${esc(p.n)} · ${p.paid?'payé':'à payer'}</span>`
+        : `<button class="chip ${p.paid?'paid':'due'}" data-pay="${esc(g.id)}" data-i="${i}" aria-pressed="${p.paid}">${esc(p.n)} · ${p.paid?'payé':(debtor(g,p) !== p.n ? 'à payer par ' + esc(debtor(g,p)) : 'à payer')}</button>`).join('')}</div>
+      ${mine(g) ? `<div class="gact"><button class="ghost" data-edit="${esc(g.id)}">Modifier</button><button class="ghost" data-del="${esc(g.id)}">Supprimer</button></div>` : ''}
+    </div>`).join('') : '<p class="empty">Aucune partie pour l\'instant. Enregistre la première depuis l\'onglet Solde.</p>';
+
+  const charged = n => S.games.some(g => g.players.some(p => debtor(g,p) === n));
+  const names = Object.keys(d).filter(n => d[n] >= 0.005 || charged(n) || users().includes(n) || !S.games.some(g => g.players.some(p => p.n === n))).sort((a,b) => d[b] - d[a] || a.localeCompare(b));
+  $('players').innerHTML = names.length ? names.map(n => `
+    <div class="pl"><div><b>${esc(n)}</b><div class="meta" style="margin:0">${S.games.filter(g => g.players.some(p => debtor(g,p) === n)).length} partie(s) à sa charge</div></div>
+      <div style="display:flex;align-items:center;gap:10px"><span class="owe ${d[n] < 0.005 ? 'zero' : ''}">${d[n] < 0.005 ? 'à jour' : eur(d[n])}</span>
+      ${d[n] >= 0.005 ? `<button class="ballb" data-owner data-settle="${esc(n)}">Réglé</button>` : ''}</div></div>`).join('')
+    : '<p class="empty">Les joueurs apparaissent ici dès que tu les ajoutes à une partie.</p>';
+
+  const ps = [...S.pays].sort((a,b) => (b.date+b.ts).localeCompare(a.date+a.ts));
+  $('pays').innerHTML = ps.length ? ps.map(x => `
+    <div class="pl"><div><b>${esc(x.n)}</b> · ${eur(+x.amount)}<div class="meta" style="margin:0">${esc(fdate(x.date))} · ${(x.items||[]).length} place${(x.items||[]).length>1?'s':''} : ${esc((x.items||[]).map(i => { const g = S.games.find(y => y.id === i.g); return (g ? fdate(g.date) : 'partie supprimée') + (i.p !== x.n ? ' (' + i.p + ')' : ''); }).join(', '))}</div></div>
+    <button class="ghost" data-owner data-delpay="${esc(x.id)}">Supprimer</button></div>`).join('') : '<p class="empty">Aucun règlement enregistré.</p>';
+
+  $('cards').innerHTML = S.cards.length ? [...S.cards].sort((a,b) => b.date.localeCompare(a.date)).map(c => `
+    <div class="pl"><div><b>${num(+c.units)} CP</b> pour ${eur(+c.price)}<div class="meta" style="margin:0">${esc(fdate(c.date))} · ${+c.price > 0 ? eur(c.price/c.units) + ' le CP' : 'report de solde'}</div></div>
+    <button class="ghost" data-delcard="${esc(c.id)}">Supprimer</button></div>`).join('') : '<p class="empty">Aucune carte enregistrée.</p>';
+
+  $('checks').innerHTML = [...S.checks].sort((a,b) => b.ts - a.ts).slice(0,5).map(c => {
+    const g = c.site - c.app;
+    return `<div class="pl"><div><b>${esc(fdate(c.date))}</b><div class="meta" style="margin:0">site ${num(c.site)} CP · app ${num(c.app)} CP</div></div>
+      <span class="diff" style="color:${Math.abs(g) < 0.01 ? 'var(--ok)' : 'var(--red)'}">${Math.abs(g) < 0.01 ? 'identique' : (g > 0 ? '+' : '') + num(g) + ' CP'}</span></div>`;
+  }).join('');
+
+  if (document.activeElement?.closest?.('#v-set') == null || !document.activeElement.id?.startsWith('r-')) fillCfg();
+  drawChips();
+}
+function fillCfg(){ $('r-off').value = S.cfg.uOff; $('r-peak').value = S.cfg.uPeak; $('r-wd').value = S.cfg.wd; $('r-we').value = S.cfg.we; $('r-users').value = S.cfg.users || ''; }
+
+/* ---------- interactions ---------- */
+function show(v){
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === 'v-'+v));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  scrollTo(0,0);
+}
+let undoFn = null, tt = 0;
+function toast(msg, undo){
+  $('t-msg').textContent = msg; undoFn = undo || null; $('t-undo').hidden = !undo;
+  $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('on'), 5000);
+}
+document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.v); });
+$('t-undo').addEventListener('click', () => { if (undoFn) undoFn(); $('toast').classList.remove('on'); });
+$('f-chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-n]'); if (!b) return;
+  const n = b.dataset.n; sel = sel.includes(n) ? sel.filter(x => x !== n) : [...sel, n]; drawChips();
+});
+['f-date','f-start','f-dur'].forEach(i => $(i).addEventListener('input', drawCalc));
+$('f-org').addEventListener('change', () => {
+  const o = $('f-org').value;
+  if (o !== ME) { if (sel.length === 1 && sel[0] === ME) sel = []; if (!sel.includes(o)) sel.push(o); }
+  drawChips();
+});
+$('f-add').addEventListener('click', addName);
+$('f-new').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addName(); } });
+$('f-save').addEventListener('click', async () => { await saveGame(); $('m-text').value = ''; $('m-out').textContent = ''; });
+$('m-help').addEventListener('click', async () => {
+  const t = "Pour jouer avec la carte padel, envoie-moi un message avant la partie : padel + date + heure + 1v1 ou 2v2 + les prénoms de ceux qui utilisent la carte. Exemple : padel 22/12 19h 2v2 Liyam Karim Tom";
+  try { await navigator.clipboard.writeText(t); toast('Consigne copiée, colle-la à Liyam'); } catch(e) { toast('Copie refusée par le navigateur'); }
+});
+$('m-read').addEventListener('click', () => {
+  const now = new Date(), r = parseMsg($('m-text').value, knownNames(), users(), new Date(now.getFullYear(), now.getMonth(), now.getDate()));
+  if (!r) { $('m-out').textContent = 'Message vide.'; return; }
+  editing = null; $('f-title').textContent = 'Nouvelle partie'; $('f-save').textContent = 'Enregistrer la partie'; $('f-cancel').hidden = true;
+  $('f-date').value = r.date; $('f-start').value = r.start; $('f-dur').value = String(r.dur);
+  drawOrg(); if (![...$('f-org').options].some(o => o.value === r.org)) $('f-org').add(new Option(r.org, r.org)); $('f-org').value = r.org;
+  sel = r.players; drawChips();
+  $('m-out').textContent = `Compris : ${fdate(r.date)}, ${hm(toMin(r.start))}, ${r.dur === 60 ? '1 contre 1' : '2 contre 2'}, organisée par ${r.org === ME ? 'toi' : r.org}, ${r.players.length} joueur${r.players.length>1?'s':''} sur la carte (${r.players.join(', ')}).` + (r.notes.length ? ' À vérifier : ' + r.notes.join(' ; ') + '.' : '') + ' Vérifie le formulaire ci-dessous, puis enregistre.';
+  $('form').scrollIntoView({behavior:'smooth'});
+});
+$('f-cancel').addEventListener('click', resetForm);
+$('games').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.edit) editGame(t.dataset.edit);
+  if (t.dataset.del) {
+    const g = S.games.find(x => x.id === t.dataset.del); if (!g || !mine(g)) return;
+    del('games', g.id); toast('Partie supprimée', () => put('games', g.id, strip(g)));
+  }
+  if (t.dataset.pay) {
+    const g = S.games.find(x => x.id === t.dataset.pay); if (!g) return;
+    const pl = g.players[+t.dataset.i]; if (!pl) return;
+    const players = g.players.map((p,i) => i === +t.dataset.i ? {...p, paid: !p.paid} : p);
+    put('games', g.id, {...strip(g), players});
+    if (!pl.paid) put('pays', uid(), {date: today(), n: debtor(g, pl), amount: g.per*(g.eur||0), items: [{g: g.id, p: pl.n}], ts: Date.now()});
+    else unpay(g.id, pl.n, g.per*(g.eur||0));
+  }
+});
+$('players').addEventListener('click', async e => {
+  const n = e.target.closest('[data-settle]')?.dataset.settle; if (n == null) return;
+  const before = S.games.filter(g => g.players.some(p => debtor(g,p) === n && !p.paid)).map(g => ({...g}));
+  const items = [], pid = uid(); let amount = 0;
+  for (const g of before) for (const p of g.players) if (debtor(g,p) === n && !p.paid) { items.push({g: g.id, p: p.n}); amount += g.per*(g.eur||0); }
+  for (const g of before) await put('games', g.id, {...strip(g), players: g.players.map(p => debtor(g,p) === n ? {...p, paid:true} : p)});
+  await put('pays', pid, {date: today(), n, amount, items, ts: Date.now()});
+  toast(`${n} a réglé ${eur(amount)}`, async () => { for (const g of before) await put('games', g.id, strip(g)); await del('pays', pid); });
+});
+async function unpay(gid, pname, share){
+  for (const pay of S.pays.filter(x => (x.items||[]).some(i => i.g === gid && i.p === pname))) {
+    const items = pay.items.filter(i => !(i.g === gid && i.p === pname));
+    items.length ? await put('pays', pay.id, {...strip(pay), items, amount: Math.max(0, pay.amount - share)}) : await del('pays', pay.id);
+  }
+}
+$('pays').addEventListener('click', async e => {
+  const id = e.target.closest('[data-delpay]')?.dataset.delpay; if (!id) return;
+  const pay = S.pays.find(x => x.id === id); if (!pay) return;
+  const touched = [];
+  for (const g of S.games) {
+    if (!(pay.items||[]).some(i => i.g === g.id)) continue;
+    touched.push({...g});
+    await put('games', g.id, {...strip(g), players: g.players.map(p => pay.items.some(i => i.g === g.id && i.p === p.n) ? {...p, paid:false} : p)});
+  }
+  await del('pays', id);
+  toast('Règlement supprimé', async () => { for (const g of touched) await put('games', g.id, strip(g)); await put('pays', id, strip(pay)); });
+});
+function recap(){
+  const d = debts(), up = unitPrice(), L = [];
+  L.push(`Carte padel : ${num(balance())} CP restants` + (up ? ` (${eur(balance()*up)})` : ''));
+  const lc = [...S.checks].sort((a,b) => b.ts - a.ts)[0];
+  if (lc) L.push(`Dernier pointage le ${fdate(lc.date)} : site ${num(lc.site)} CP, app ${num(lc.app)} CP`);
+  const owe = Object.keys(d).filter(n => d[n] >= 0.005);
+  L.push('', owe.length ? 'À régler :' : 'Tout le monde est à jour.');
+  owe.forEach(n => L.push(`- ${n} : ${eur(d[n])}`));
+  const gs = [...S.games].sort((a,b) => (b.date+b.start).localeCompare(a.date+a.start)).slice(0,8);
+  if (gs.length) L.push('', 'Dernières parties :');
+  gs.forEach(g => L.push(`- ${fdate(g.date)} ${hm(toMin(g.start))}, ${g.dur === 60 ? '1v1' : '2v2'}${g.org && g.org !== ME ? ', orga ' + g.org : ''} : ${g.players.map(p => p.n).join(', ')} (${num(total(g))} CP)`));
+  return L.join('\n');
+}
+$('p-copy').addEventListener('click', async () => {
+  const text = recap();
+  if (!db && navigator.share) { try { await navigator.share({text}); return; } catch(e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text); toast('Récap copié, colle-le dans WhatsApp'); }
+  catch(e) { toast('Copie refusée par le navigateur'); }
+});
+/* ---------- sauvegarde ---------- */
+const backup = () => JSON.stringify({app:'credits-padel', v:1, at: Date.now(), cfg: S.cfg, games: S.games, players: S.players, cards: S.cards, checks: S.checks, pays: S.pays});
+function stampBackup(){ try { localStorage.setItem('padel-last-backup', String(Date.now())); } catch(e){} showBackupInfo(); }
+function showBackupInfo(){
+  let t = 0; try { t = +localStorage.getItem('padel-last-backup') || 0; } catch(e){}
+  const days = t ? Math.floor((Date.now() - t) / 864e5) : null;
+  $('b-info').textContent = 'Garde une copie de toutes tes données (parties, cartes, règlements, réglages). ' + (days === null ? 'Aucune sauvegarde faite depuis cet appareil.' : days === 0 ? 'Dernière sauvegarde : aujourd\'hui.' : `Dernière sauvegarde : il y a ${days} jour${days>1?'s':''}.`);
+}
+$('b-copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(backup()); stampBackup(); toast('Sauvegarde copiée'); } catch(e) { toast('Copie refusée par le navigateur'); }
+});
+$('b-file').addEventListener('click', () => {
+  try {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([backup()], {type:'application/json'}));
+    a.download = 'credits-padel-' + today() + '.json'; document.body.appendChild(a); a.click(); a.remove();
+    stampBackup();
+  } catch(e) { toast('Téléchargement impossible ici : utilise « Copier la sauvegarde »'); }
+});
+$('b-pick').addEventListener('change', async e => { const f = e.target.files[0]; if (f) $('b-text').value = await f.text(); });
+let armed = false;
+$('b-load').addEventListener('click', () => {
+  let d; try { d = JSON.parse($('b-text').value); } catch(e) { $('b-msg').textContent = 'Ce texte n\'est pas une sauvegarde valide.'; return; }
+  if (!d || d.app !== 'credits-padel' || !Array.isArray(d.games)) { $('b-msg').textContent = 'Ce texte n\'est pas une sauvegarde de Crédits padel.'; return; }
+  if (db) { $('b-msg').textContent = 'La restauration se fait dans l\'app installée sur ton téléphone.'; return; }
+  const sum = `${d.games.length} partie(s), ${(d.cards||[]).length} carte(s), ${(d.pays||[]).length} règlement(s)`;
+  if (!armed) { armed = true; $('b-load').textContent = 'Confirmer : remplacer mes données'; $('b-msg').textContent = `La sauvegarde contient ${sum}. Elle remplacera toutes les données de cet appareil.`; return; }
+  armed = false; $('b-load').textContent = 'Restaurer';
+  const old = backup();
+  S.cfg = {...DEF, ...(d.cfg||{})}; for (const c of ['games','players','cards','checks','pays']) S[c] = Array.isArray(d[c]) ? d[c].map(x => ({...x})) : [];
+  local.save(); render(); $('b-text').value = ''; $('b-msg').textContent = `Données restaurées : ${sum}.`;
+  toast('Données restaurées', () => { const o = JSON.parse(old); S.cfg = o.cfg; for (const c of ['games','players','cards','checks','pays']) S[c] = o[c]; local.save(); render(); });
+});
+showBackupInfo();
+$('k-save').addEventListener('click', () => {
+  const units = +$('k-units').value, price = +$('k-price').value;
+  if (!(units > 0) || !(price >= 0)) { toast('Indique les unités et le prix de la carte'); return; }
+  put('cards', uid(), {date: $('k-date').value || today(), units, price, ts: Date.now()});
+  $('k-units').value = ''; $('k-price').value = ''; toast(`Carte de ${num(units)} CP ajoutée`);
+});
+$('cards').addEventListener('click', e => {
+  const id = e.target.closest('[data-delcard]')?.dataset.delcard; if (!id) return;
+  const c = S.cards.find(x => x.id === id); del('cards', id); toast('Carte supprimée', () => put('cards', id, strip(c)));
+});
+$('c-save').addEventListener('click', () => {
+  const v = $('c-site').value; if (v === '') return;
+  put('checks', uid(), {date: today(), site: +v, app: balance(), ts: Date.now()});
+  $('c-site').value = '';
+});
+$('r-save').addEventListener('click', () => {
+  const c = {uOff: +$('r-off').value || 0, uPeak: +$('r-peak').value || 0, wd: $('r-wd').value.trim(), we: $('r-we').value.trim(), users: $('r-users').value.trim()};
+  saveCfg(c); $('r-msg').textContent = 'Règles enregistrées. Elles s\'appliquent aux nouvelles parties ; les anciennes gardent leur calcul.';
+});
+
+/* ---------- reprise après mise à jour ---------- */
+function hot(){ window.claude?.hot?.snapshot?.(() => ({sel, editing, org: $('f-org').value, date: $('f-date').value, start: $('f-start').value, dur: $('f-dur').value})); }
+function restore(d){
+  if (!d || !d.sel) return;
+  sel = d.sel; editing = d.editing || null;
+  drawOrg(); if (d.org) $('f-org').value = d.org;
+  if (d.date) $('f-date').value = d.date; if (d.start) $('f-start').value = d.start; if (d.dur) $('f-dur').value = d.dur;
+  if (editing) { $('f-title').textContent = 'Modifier la partie'; $('f-save').textContent = 'Enregistrer les modifications'; $('f-cancel').hidden = false; }
+  drawChips();
+}
+
+/* ---------- démarrage ---------- */
+$('f-date').value = today(); $('k-date').value = today();
+render();
+window.claude?.hot?.ready ? window.claude.hot.ready(restore) : restore(window.claude?.hot?.data);
+
+(async () => {
+  try { db = window.claude?.use ? await window.claude.use('db') : null; } catch(e) { db = null; }
+  if (db) { $('b-file').hidden = true; $('b-restore').hidden = true; }
+  try {
+    const user = window.claude?.use ? await window.claude.use('user') : null;
+    if (user && db) {
+      const own = await user.isOwner();
+      if (own === false) {
+        guest = true; myId = await user.id();
+        document.body.classList.add('guest'); document.querySelector('nav').classList.add('g3');
+        $('htitle').textContent = 'Carte padel partagée';
+        $('f-org').disabled = true;
+      }
+    }
+  } catch(e) {}
+  if (!db) {
+    local.load(); ready = true; render();
+    $('status').textContent = 'Données gardées sur cet appareil seulement.';
+    return;
+  }
+  const timer = setTimeout(() => { $('status').textContent = 'Données inaccessibles pour l\'instant, elles s\'afficheront dès que possible.'; }, 10000);
+  const seen = new Set();
+  const done = (k, snap) => { if (!snap.metadata.fromCache) { seen.add(k); if (seen.size === COLS.length + 1) { clearTimeout(timer); $('status').textContent = ''; } } ready = true; render(); };
+  for (const col of COLS) db.collection(col).onSnapshot(s => { S[col] = s.docs.map(d => ({...d.data(), id: d.id})); done(col, s); },
+    () => { clearTimeout(timer); $('status').textContent = 'Connexion aux données perdue. Recharge la page plus tard.'; });
+  db.doc('config/main').onSnapshot(s => { S.cfg = s.exists ? {...DEF, ...s.data()} : {...DEF}; if (guest && !editing && !sel.includes(gOrg())) resetForm(); done('cfg', s); },
+    () => { clearTimeout(timer); });
+})();
+}
+</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch(e) {}</script>
+</body>
+</html>
