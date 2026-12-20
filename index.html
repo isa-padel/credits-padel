@@ -157,7 +157,7 @@ nav.g3{grid-template-columns:repeat(3,1fr)}
   <section id="v-players">
     <div class="card"><h2>Qui me doit quoi</h2><div id="players"></div>
       <div class="actions"><button class="go" id="p-copy">Partager le récap</button></div>
-      <p class="note">Le récap reprend le solde, ce que chacun doit et les dernières parties, prêt à coller dans WhatsApp.</p>
+      <p class="note">« Partager » à côté d'un joueur envoie un récap qui ne concerne que lui. « Partager le récap » envoie le récap complet (solde, ce que chacun doit, dernières parties).</p>
       <p class="note">Le montant est calculé avec le prix du CP au moment de chaque partie. Pour les parties organisées par Liyam, toute la partie est à sa charge. « Réglé » coche tout ce qu'il reste à payer.</p></div>
     <div class="card"><h2>Historique des règlements</h2><div id="pays"></div>
       <p class="note">Chaque « Réglé » ou « payé » ajoute une ligne. Supprimer une ligne remet les parties concernées « à payer ».</p></div>
@@ -444,6 +444,7 @@ function render(){
   $('players').innerHTML = names.length ? names.map(n => `
     <div class="pl"><div><b>${esc(n)}</b><div class="meta" style="margin:0">${S.games.filter(g => g.players.some(p => debtor(g,p) === n)).length} partie(s) à sa charge</div></div>
       <div style="display:flex;align-items:center;gap:10px"><span class="owe ${d[n] < 0.005 ? 'zero' : ''}">${d[n] < 0.005 ? 'à jour' : eur(d[n])}</span>
+      <button class="ghost" data-owner data-share="${esc(n)}">Partager</button>
       ${d[n] >= 0.005 ? `<button class="ballb" data-owner data-settle="${esc(n)}">Réglé</button>` : ''}</div></div>`).join('')
     : '<p class="empty">Les joueurs apparaissent ici dès que tu les ajoutes à une partie.</p>';
 
@@ -525,6 +526,7 @@ $('games').addEventListener('click', e => {
   }
 });
 $('players').addEventListener('click', async e => {
+  const sh = e.target.closest('[data-share]')?.dataset.share; if (sh != null) { shareText(playerRecap(sh)); return; }
   const n = e.target.closest('[data-settle]')?.dataset.settle; if (n == null) return;
   const before = S.games.filter(g => g.players.some(p => debtor(g,p) === n && !p.paid)).map(g => ({...g}));
   const items = [], pid = uid(); let amount = 0;
@@ -561,8 +563,29 @@ function recap(){
   owe.forEach(n => L.push(`- ${n} : ${eur(d[n])}`));
   const gs = [...S.games].sort((a,b) => (b.date+b.start).localeCompare(a.date+a.start)).slice(0,8);
   if (gs.length) L.push('', 'Dernières parties :');
-  gs.forEach(g => L.push(`- ${fdate(g.date)} ${hm(toMin(g.start))}, ${g.dur === 60 ? '1v1' : '2v2'}${g.org && g.org !== ME ? ', orga ' + g.org : ''} : ${g.players.map(p => p.n).join(', ')} (${num(total(g))} CP)`));
+  gs.forEach(g => L.push(`- ${fdate(g.date)} ${hm(toMin(g.start))}, ${g.dur === 60 ? '1v1' : '2v2'}${g.org && g.org !== ME ? ', orga ' + g.org : ''} : ${g.players.map(p => p.n === ME ? 'moi' : p.n).join(', ')} (${num(total(g))} CP)`));
   return L.join('\n');
+}
+function playerRecap(n){
+  const L = [`Padel · récap pour ${n}`], lines = []; let due = 0;
+  const gs = [...S.games].sort((a,b) => (a.date+a.start).localeCompare(b.date+b.start));
+  for (const g of gs) {
+    const mineP = g.players.filter(p => debtor(g,p) === n && !p.paid); if (!mineP.length) continue;
+    const amt = mineP.length * g.per * (g.eur||0); due += amt;
+    const who = g.org === n ? ' (' + g.players.map(p => p.n === ME ? 'moi' : p.n === n ? 'toi' : p.n).join(', ') + ')' : '';
+    lines.push(`- ${fdate(g.date)} ${hm(toMin(g.start))}, ${g.dur === 60 ? '1v1' : '2v2'}${who} : ${num(mineP.length * g.per)} CP, ${eur(amt)}`);
+  }
+  if (due >= 0.005) L.push('', `À régler : ${eur(due)}`, ...lines);
+  else L.push('', 'Tu es à jour, merci !');
+  const last = [...S.pays].filter(x => x.n === n).sort((a,b) => (b.date+b.ts).localeCompare(a.date+a.ts))[0];
+  if (last) L.push('', `Dernier règlement : ${eur(+last.amount)} le ${fdate(last.date)}`);
+  if (users().includes(n)) L.push('', `Solde de la carte : ${num(balance())} CP`);
+  return L.join('\n');
+}
+async function shareText(text){
+  if (!db && navigator.share) { try { await navigator.share({text}); return; } catch(e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text); toast('Récap copié, colle-le dans WhatsApp'); }
+  catch(e) { toast('Copie refusée par le navigateur'); }
 }
 $('p-copy').addEventListener('click', async () => {
   const text = recap();

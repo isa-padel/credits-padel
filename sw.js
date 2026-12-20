@@ -1,5 +1,5 @@
-// Cache hors ligne de Crédits padel. Version : 50e34fd734
-const CACHE = 'padel-50e34fd734';
+// Cache hors ligne de Crédits padel. Version : a4493b9178
+const CACHE = 'padel-a4493b9178';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
